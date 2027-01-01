@@ -25,3 +25,7 @@
 - The login limit counts every attempt, not only failed ones (built-in rate limiter).
 - `plans.current_version_id` has a restricting foreign key.
 - Admin passwords are 10 to 128 characters.
+
+## Assumptions
+1. The user builds with .NET SDK 10.0 and has access to nuget.org.
+2. No database with real data exists yet, so the first migration can still be replaced.

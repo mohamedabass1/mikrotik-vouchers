@@ -32,3 +32,6 @@ Everything that has been written but not proven. Remove a line only after it has
 | T25 | (manual) Install on a clean offline machine |
 | T27 | (manual) Spare physical router, then the live router, each step approved; E8 and E9 on hardware |
 | README | (CHR) The API account and API-SSL commands under "Configure a router" |
+
+## Assumptions
+1. The stand-ins used for the compile check match the real package signatures; only a real build proves it.
