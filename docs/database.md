@@ -149,6 +149,7 @@ Username search is by **prefix**, written as a range query so the index is used.
 
 - 500,000 vouchers is expected to stay under 1 GB ⚠ (estimate; measure with seeded data).
 - Migrations run at startup, after an automatic backup of the database.
+- Migrations are generated with `dotnet ef`, never written by hand. A migration that is on `main` is never edited.
 
 ## Assumptions
 

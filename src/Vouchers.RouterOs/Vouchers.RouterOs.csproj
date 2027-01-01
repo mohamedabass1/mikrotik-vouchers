@@ -1,0 +1,3 @@
+<!-- Router boundary. IRouterGateway and the v6 adapter arrive in M2 (T08, T09). -->
+<Project Sdk="Microsoft.NET.Sdk">
+</Project>

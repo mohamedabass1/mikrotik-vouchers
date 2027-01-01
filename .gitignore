@@ -424,3 +424,15 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Vouchers: runtime data, databases, keys and certificates
+App_Data/
+*.db
+*.db-shm
+*.db-wal
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer

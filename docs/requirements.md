@@ -2,7 +2,7 @@
 
 Status: **Approved** (optional uptime limit and test environment added)
 
-> **Verification notice.** No RouterOS behaviour in this document has been checked against official documentation or tested on a real router. Items marked ⚠ come from general knowledge of RouterOS v6 and must be verified before the related code is written (see `routeros.md`).
+> **Verification notice.** No RouterOS behaviour in this document has been checked against official documentation or tested on a real router. Items marked ⚠ come from general knowledge of RouterOS v6 and must be verified before any write to a real router (see `routeros.md` and `pending-verification.md`).
 
 ## 1. Goal
 
