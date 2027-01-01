@@ -2,18 +2,12 @@
 
 Everything written or designed but not proven. Remove a line only after the user confirms it.
 
-## 1. Application: checks never run
+## 1. Application: checks not yet confirmed
+
+P1 to P8 (restore, build, migration, automated tests) were confirmed by the user on 2027-01-01.
 
 | # | Check | Note |
 |---|---|---|
-| P1 | `dotnet restore` resolves the pinned versions | Versions came from web search |
-| P2 | `dotnet build` succeeds with no vulnerability warnings | No real build has happened |
-| P3 | `dotnet ef migrations add InitialCreate` works | Replaces the hand-written migration |
-| P4 | The migration applies to an empty file and matches the model | `SchemaTests` |
-| P5 | `HealthAndOpenApiTests` pass | T04 |
-| P6 | `SchemaTests` pass | T05 |
-| P7 | `AuthTests` pass | T06 |
-| P8 | `SecretProtectionTests` pass | T07 |
 | P9 | The application starts over HTTPS; `admin create`, `reset-password` and login work by hand | Never run |
 | P10 | Hidden password input works in a real console | No automated test |
 | P11 | The database is backed up before a later migration | No automated test; needs a second migration |
@@ -60,7 +54,7 @@ Details and confidence levels are in `routeros.md`.
 
 - README "Configure a router": certificate, `api-ssl`, API group and user.
 - `local-testing.md`: RADIUS setup and experiment commands.
-- README application commands (restore, build, test, run, sign in, generate migration).
+- README commands for running the application and signing in.
 
 ## 5. Library and licence claims
 

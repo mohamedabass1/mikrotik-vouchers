@@ -49,7 +49,7 @@ Reasons for the approved design are summarised from the documents named in each 
 
 | Date | Deviation | Reason and status |
 |---|---|---|
-| 2027-01-01 | First migration and snapshot were written by hand | nuget.org was unreachable. Made before the rule against it. **Must be replaced before merge** |
+| 2027-01-01 | First migration and snapshot were written by hand | nuget.org was unreachable. Made before the rule against it. Replaced on 2027-01-01 by a generated migration (`db5f04f`) |
 | 2027-01-01 | Token handling is in `Features/Auth`, while `architecture.md` section 2 puts it in `Security/` | Grouped with the auth feature. **Waiting for the user's approval**; no code moved |
 | 2027-01-01 | Pull request targets `master`; the rules say `main` | The repository has no `main` |
 | 2027-01-01 | `progress.md` was written at the end of M1, not after each task | Process slip |

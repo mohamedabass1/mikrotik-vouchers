@@ -3,9 +3,8 @@
 Self-hosted ASP.NET Core API to manage MikroTik User Manager plans and vouchers (RouterOS v6).
 Current state: **M1 (foundation)**. See [docs/progress.md](docs/progress.md).
 
-> M1 is **written but untested**. Before the first build and test, follow
-> [Generate the first migration](#generate-the-first-migration). See also
-> [docs/pending-verification.md](docs/pending-verification.md).
+> M1 build and tests were confirmed by the user. See [docs/pending-verification.md](docs/pending-verification.md)
+> for what is still unchecked.
 
 Run all commands from the repository root. They are the same in PowerShell and bash unless noted.
 
@@ -98,33 +97,13 @@ The API **cannot talk to a router yet**: router endpoints arrive in M2, and so d
 
 3. Run experiments E1 to E8 in [docs/routeros.md](docs/routeros.md) and send back the output.
 
-## Generate the first migration
+## Database migrations
 
-**Required once, before M1 is merged.** The migration now in `src/Vouchers.Api/Data/Migrations` was written by
-hand, which the project rules no longer allow. Replace it with a generated one. This is safe only while no
-database holds real data, and only while that migration is not on `main`.
-
-PowerShell:
+Applied automatically at startup, after a backup. To add one after changing the model:
 
 ```
-dotnet restore
 dotnet tool restore
-Remove-Item -Recurse src/Vouchers.Api/Data/Migrations
-if (Test-Path src/Vouchers.Api/App_Data) { Remove-Item -Recurse src/Vouchers.Api/App_Data }
-dotnet ef migrations add InitialCreate --project src/Vouchers.Api --output-dir Data/Migrations
-dotnet build
-dotnet test
+dotnet ef migrations add NAME --project src/Vouchers.Api --output-dir Data/Migrations
 ```
 
-bash:
-
-```
-dotnet restore
-dotnet tool restore
-rm -rf src/Vouchers.Api/Data/Migrations src/Vouchers.Api/App_Data
-dotnet ef migrations add InitialCreate --project src/Vouchers.Api --output-dir Data/Migrations
-dotnet build
-dotnet test
-```
-
-Then commit the generated files on the milestone branch.
+Never edit a migration that is on the default branch.
