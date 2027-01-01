@@ -70,7 +70,11 @@ public sealed class SchemaTests : IDisposable
         db.Vouchers.Add(second);
         await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
 
-        first.DeletedAt = DateTimeOffset.UtcNow;
+        // The refused row is still tracked; free the name before adding another one.
+        db.ChangeTracker.Clear();
+        await db.Vouchers.Where(v => v.Id == first.Id)
+            .ExecuteUpdateAsync(s => s.SetProperty(v => v.DeletedAt, (DateTimeOffset?)DateTimeOffset.UtcNow));
+        db.Vouchers.Add(NewVoucher(router, version, "abc"));
         await db.SaveChangesAsync();
         Assert.Equal(2, await db.Vouchers.CountAsync());
         return true;
