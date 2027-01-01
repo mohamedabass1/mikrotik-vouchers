@@ -47,18 +47,27 @@ ASP.NET Core Web API (.NET 10) that manages MikroTik **User Manager** plans and 
 
 The user runs the router experiments and local tests later. This replaces the T02 gate in the roadmap.
 
-- Implement T04 to T26 without waiting for approval between tasks. Skip T01 to T03, T27 and every **(CHR)** or **(manual)** check, and list each in `docs/pending-verification.md`.
+- Implement T04 to T26 one milestone per pull request, without waiting for approval between tasks inside a milestone. Skip T01 to T03, T27 and every **(CHR)** or **(manual)** check, and list each in `docs/pending-verification.md`.
 - Write the v6 adapter now. Keep every unverified behaviour (command names, parameters, property names, profile detection, status facts) in one place in `Vouchers.RouterOs`, so a correction after the experiments is a small change.
 - When profile assignment or status cannot be determined, return "unknown" and stop safely. Never assign a profile on a guess.
-- Write all automated tests and run them if the environment can. If it cannot build or test, say so. **Never claim code compiles or tests pass unless you ran them.**
+- Write the automated tests but **do not run them**; the user runs all tests locally. Run `dotnet build` (including test projects) if the environment can, so compile errors are caught. **Never claim code compiles or works unless you checked it.**
 - Commit after each task and update `docs/progress.md` (done, next, open issues), so a new session can continue.
 
 ## Working rules
 
 - Follow `docs/roadmap.md` in order, one small task at a time.
-- Done means: acceptance criteria met, tests pass, OpenAPI and docs updated.
+- Done for Claude means: code and tests written, builds (if possible), OpenAPI and docs updated. The user confirms the tests pass.
 - Test failure paths with the fake gateway.
 - Add no layers or libraries the MVP does not need. Pin package versions.
+
+## Git workflow (GitHub Flow)
+
+- `main` always holds work the user has tested. Never commit or push directly to it, and never force-push.
+- One branch per milestone, from the latest `main`: `feature/m1-foundation`, `feature/m2-routers`. Fixes use `fix/<short-name>`. If the environment dictates a branch name, use that.
+- At least one commit per task, in Conventional Commits form with the task ID: `feat(auth): add login endpoint (T06)`.
+- At the end of a milestone, push and open a pull request (or give its title and description if you cannot). Describe what was built, how to test it, and what is unverified.
+- The user tests and merges. Do not merge, and do not start the next milestone until the previous one is merged.
+- Never commit secrets, databases, encryption keys or certificates.
 
 ## Out of scope
 
