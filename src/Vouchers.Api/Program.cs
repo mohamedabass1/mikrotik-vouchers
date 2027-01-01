@@ -2,6 +2,7 @@ using Vouchers.Api.Data;
 using Vouchers.Api.Errors;
 using Vouchers.Api.Features.Auth;
 using Vouchers.Api.Features.Health;
+using Vouchers.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,7 @@ builder.Services.AddApiErrors();
 builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 builder.Services.AddVouchersData();
+builder.Services.AddSecretProtection();
 builder.Services.AddVouchersAuth();
 
 var app = builder.Build();
