@@ -2,7 +2,7 @@
 
 Status: **Approved**
 
-> **Nothing here is verified against official documentation or a router.** Each command carries a level: **Seen in code** (also found in third-party v6 code, see below), **Likely** or **Uncertain** (both from memory). No command becomes production code until it passes on a v6 CHR (section 7).
+> **Nothing here is verified against official documentation or a router.** Each command carries a level: **Seen in code** (also found in third-party v6 code, see below), **Likely** or **Uncertain** (both from memory). Code may be written before a command is verified, but no command is used against a real router until it passes on a v6 CHR (section 7).
 > Documentation to check against: the "Manual:User Manager" and "Manual:API" pages on `wiki.mikrotik.com`.
 
 ### Third-party sources (not official)
@@ -10,7 +10,7 @@ Status: **Approved**
 - [`phainamikaze/mktgen`](https://github.com/phainamikaze/mktgen): PHP, written in 2014, calls the v6 User Manager over the API. Old; the exact RouterOS version is not stated, and we did not run it.
 - [`danikf/tik4net`](https://github.com/danikf/tik4net): C# library. Its User Manager definitions cover **v7 only**.
 
-**Conflict to settle in E1:** `mktgen` adds a user with `=name=`, while my recollection for late 6.x is `username`. **Choice:** send `username`, accept either when reading, and confirm on CHR before writing the adapter.
+**Conflict to settle in E1:** `mktgen` adds a user with `=name=`, while my recollection for late 6.x is `username`. **Choice:** send `username`, accept either when reading, and confirm on CHR before any write to a real router.
 
 ## 1. Connection
 

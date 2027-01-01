@@ -4,7 +4,7 @@ Status: **Approved**
 
 ## Rules for every task
 
-A task is done when its acceptance criteria are met, its test passes, all earlier tests still pass, OpenAPI is up to date, and anything learned about RouterOS is recorded in `routeros.md`.
+A task is written when its code, tests and docs are complete and OpenAPI is up to date. It is done only when the user confirms that its acceptance criteria are met, its test passes and all earlier tests still pass. Anything learned about RouterOS is recorded in `routeros.md`.
 
 Router writes run against the CHR test VM only. A physical router needs explicit approval each time.
 

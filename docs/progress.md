@@ -1,30 +1,44 @@
 # Progress
 
-## Done
-- **M1 Foundation** (T04 to T07), branch `feature/m1-foundation`. Waiting for the user to build, test and merge.
-  - T04 solution skeleton, `/health`, OpenAPI, `ProblemDetails` with a `code`
-  - T05 DbContext, entities, first migration (hand-written), startup backup and WAL
-  - T06 `admin` console command, login, logout, password change, throttling
-  - T07 `ISecretProtector`, key ring in the data folder
+Nothing is marked "tested" until the user says so. Last updated: 2027-01-01.
 
-## Next
-- **M2 Routers** (T08 to T10). Do not start until M1 is merged.
-  - Add `RouterOs:AllowedWriteHosts` (empty by default).
-  - Add `tik4net` with a pinned version.
+## Where we are
+
+Current milestone: **M1 Foundation**, branch `feature/m1-foundation`,
+[pull request #1](https://github.com/mohamedabass1/mikrotik-vouchers/pull/1) (open, not merged).
+
+## Written but untested
+
+| Task | What exists |
+|---|---|
+| T04 | Solution skeleton, `/health`, OpenAPI, `ProblemDetails` with a `code` |
+| T05 | DbContext, entities, hand-written migration and snapshot, startup backup and WAL |
+| T06 | `admin create` / `reset-password`, login, logout, password change, rate limit |
+| T07 | `ISecretProtector`, key ring in the data folder |
+
+Tests for these are in `tests/Vouchers.Tests`. None has been run.
+
+## In progress
+
+M1 code is complete. It is waiting on the user.
+
+**Exact next step (user):** on `feature/m1-foundation`, run the commands in README
+"Generate the first migration", commit the generated files, then report the output of `dotnet build`
+and `dotnet test`. After that: fix what fails, and the user merges.
+
+## Next milestone
+
+**M2 Routers** (T08 to T10). Do not start until M1 is merged. It adds `IRouterGateway`, the fake gateway,
+`tik4net` (pinned) and `RouterOs:AllowedWriteHosts` (empty by default).
 
 ## Open issues
-- nuget.org is blocked in the build environment. M1 was only compile-checked against stand-ins for the
-  packages, and the DbContext, migration and snapshot were not compiled at all. Allow `api.nuget.org`
-  in the environment before M2 if possible.
-- The default branch is `master`; `CLAUDE.md` says `main`. Rename the branch or update `CLAUDE.md`.
-- `xunit` 2.9.3 is used because it works with `dotnet test` without extra setup. Moving to `xunit.v3` can be decided later.
 
-## Decisions taken in M1
-- The data folder is `App_Data`; `data` would collide with the `Data` source folder on Windows.
-- `/openapi/v1.json` requires a token, following FR-A3.
-- The login limit counts every attempt, not only failed ones (built-in rate limiter).
-- `plans.current_version_id` has a restricting foreign key.
-- Admin passwords are 10 to 128 characters.
+- The migration in the repository is hand-written and must be replaced before the merge.
+- Package restore and a real build have never happened. An earlier session compiled most of the API and
+  test sources against hand-written stand-ins for the packages; `VouchersDbContext`, the migration and
+  the snapshot were not compiled at all. This proves nothing about the real build.
+- The default branch is `master`, while the rules say `main`. The user decides whether to rename it.
+- One deviation waits for approval: token handling is in `Features/Auth`, not `Security/` (see decisions).
 
 ## Assumptions
 1. The user builds with .NET SDK 10.0 and has access to nuget.org.

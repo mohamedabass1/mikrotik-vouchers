@@ -108,7 +108,7 @@ Read all users of a router once and match them in memory. Never one request per 
 
 **Limit of the encryption:** the key ring lives on the same machine as the database. It protects a leaked database file, not someone with full access to the server. OS folder permissions must restrict the data folder. Machine-bound protection (DPAPI) is not used because it would make restore on a new machine fail.
 
-**Development safety:** in the Development environment, write operations are refused unless the router host is in a configured allow-list (the test VM). This backs up, and does not replace, the rule that nothing changes a real router without approval.
+**Write safety:** in every environment, write operations are refused unless the router host is in `RouterOs:AllowedWriteHosts`, which is empty by default. This backs up, and does not replace, the rule that nothing changes a real router without approval.
 
 ## 7. Backup and restore
 
