@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vouchers.Api/Vouchers.Api.csproj" />
+    <Project Path="src/Vouchers.RouterOs/Vouchers.RouterOs.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vouchers.Tests/Vouchers.Tests.csproj" />
+  </Folder>
+</Solution>
